@@ -1,0 +1,30 @@
+import { Tyme } from 'tyme4ts';
+import fs from 'fs';
+
+const cal = [];
+const start = new Date('2026-01-01');
+const end   = new Date('2026-12-31');
+
+for (let d = start; d <= end; d.setDate(d.getDate() + 1)) {
+    const tyme = Tyme.fromDate(d);
+    const dtStart = tyme.toISOString().split('T')[0] + 'T00:00:00Z';
+    const dtEnd   = new Date(d.getTime() + 86400000).toISOString().split('T')[0] + 'T00:00:00Z';
+    cal.push(
+        `BEGIN:VEVENT
+UID:2026-d.toISOString().split(′T′)[0]DTSTART;VALUE=DATE:{dtStart}
+DTEND;VALUE=DATE:dtEndSUMMARY:{tyme.toString().replace(/ /g, ' ')}
+END:VEVENT`
+    );
+}
+
+const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//2026-GanZhi//EN',
+    'CALSCALE:GREGORIAN',
+    ...cal,
+    'END:VCALENDAR'
+].join('\n');
+
+fs.writeFileSync('2026-ganzhi.ics', ics);
+console.log('✅ 2026-ganzhi.ics 已生成');
